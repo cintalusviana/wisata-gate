@@ -6,11 +6,16 @@
 
 <style>
     /* =========================================================
-       FONT
+       FONT & WARNA DASAR
     ========================================================= */
 
     .petugas-area-page {
         font-family: 'Inter', sans-serif;
+        color: #E5E7EB;
+    }
+
+    .petugas-area-page * {
+        box-sizing: border-box;
     }
 
 
@@ -24,25 +29,35 @@
         align-items: flex-start;
         gap: 20px;
         margin-bottom: 24px;
+        padding: 22px 24px;
+        border-radius: 15px;
+        background: linear-gradient(
+            135deg,
+            #17202b 0%,
+            #1f2937 52%,
+            #27364a 100%
+        );
+        border: 1px solid rgba(255,255,255,.08);
+        box-shadow: 0 8px 24px rgba(15,23,42,.12);
     }
 
     .area-page-title {
         margin: 0;
         font-size: 24px;
         font-weight: 700;
-        color: #111827;
+        color: #F8FAFC;
     }
 
     .area-page-description {
         margin: 6px 0 0;
-        color: #64748b;
+        color: #9CA3AF;
         font-size: 14px;
+        line-height: 1.6;
     }
 
 
     /* =========================================================
        BUTTON CATAT KENDARAAN MASUK
-       ORANGE
     ========================================================= */
 
     .btn-tambah-kendaraan {
@@ -60,12 +75,14 @@
         border: 1px solid #EA580C;
         transition: .2s ease;
         white-space: nowrap;
+        box-shadow: 0 4px 12px rgba(234,88,12,.18);
     }
 
     .btn-tambah-kendaraan:hover {
         color: #ffffff;
         background: #C2410C;
         border-color: #C2410C;
+        transform: translateY(-1px);
     }
 
 
@@ -81,30 +98,29 @@
     }
 
     .area-alert-success {
-        color: #166534;
-        background: #dcfce7;
-        border: 1px solid #bbf7d0;
+        color: #86EFAC;
+        background: rgba(34,197,94,.12);
+        border: 1px solid rgba(74,222,128,.25);
     }
 
     .area-alert-error {
-        color: #991b1b;
-        background: #fee2e2;
-        border: 1px solid #fecaca;
+        color: #FCA5A5;
+        background: rgba(220,38,38,.12);
+        border: 1px solid rgba(248,113,113,.3);
     }
 
 
     /* =========================================================
        FORM EDIT
-       ORANGE
     ========================================================= */
 
     .edit-form-card {
-        background: #ffffff;
-        border: 1px solid #fed7aa;
+        background: #1F2937;
+        border: 1px solid #374151;
         border-radius: 14px;
         padding: 24px;
         margin-bottom: 24px;
-        box-shadow: 0 4px 14px rgba(234, 88, 12, 0.08);
+        box-shadow: 0 8px 24px rgba(15,23,42,.12);
     }
 
     .edit-form-header {
@@ -128,8 +144,9 @@
         align-items: center;
         justify-content: center;
         border-radius: 10px;
-        background: #ffedd5;
-        color: #ea580c;
+        background: rgba(234,88,12,.16);
+        border: 1px solid rgba(249,115,22,.25);
+        color: #FDBA74;
         font-size: 18px;
         flex-shrink: 0;
     }
@@ -138,13 +155,13 @@
         margin: 0;
         font-size: 18px;
         font-weight: 700;
-        color: #111827;
+        color: #F8FAFC;
     }
 
     .edit-form-description {
         margin: 4px 0 0;
         font-size: 13px;
-        color: #64748b;
+        color: #9CA3AF;
     }
 
     .edit-form-close {
@@ -155,16 +172,16 @@
         justify-content: center;
         border-radius: 8px;
         text-decoration: none;
-        color: #64748b;
-        background: #f8fafc;
-        border: 1px solid #e2e8f0;
+        color: #9CA3AF;
+        background: #111827;
+        border: 1px solid #374151;
         transition: .2s ease;
     }
 
     .edit-form-close:hover {
-        color: #ea580c;
-        background: #fff7ed;
-        border-color: #fed7aa;
+        color: #FDBA74;
+        background: rgba(234,88,12,.12);
+        border-color: #EA580C;
     }
 
     .edit-form-grid {
@@ -186,26 +203,36 @@
     .edit-form-label {
         font-size: 13px;
         font-weight: 600;
-        color: #374151;
+        color: #E5E7EB;
     }
 
     .edit-form-control {
         width: 100%;
         min-height: 43px;
         padding: 10px 13px;
-        border: 1px solid #d1d5db;
+        border: 1px solid #475569;
         border-radius: 8px;
-        background: #ffffff;
-        color: #111827;
+        background: #111827;
+        color: #F8FAFC;
         font-family: 'Inter', sans-serif;
         font-size: 14px;
         outline: none;
         transition: .2s ease;
     }
 
+    .edit-form-control::placeholder {
+        color: #64748B;
+    }
+
     .edit-form-control:focus {
-        border-color: #ea580c;
-        box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.12);
+        border-color: #F97316;
+        background: #17202B;
+        box-shadow: 0 0 0 3px rgba(234,88,12,.15);
+    }
+
+    .edit-form-control option {
+        background: #1F2937;
+        color: #F8FAFC;
     }
 
     textarea.edit-form-control {
@@ -215,7 +242,7 @@
 
     .edit-form-error {
         font-size: 12px;
-        color: #dc2626;
+        color: #FCA5A5;
     }
 
     .edit-form-footer {
@@ -225,7 +252,7 @@
         gap: 10px;
         margin-top: 22px;
         padding-top: 20px;
-        border-top: 1px solid #f1f5f9;
+        border-top: 1px solid #374151;
     }
 
     .edit-btn-cancel {
@@ -236,9 +263,9 @@
         min-height: 40px;
         padding: 9px 16px;
         border-radius: 8px;
-        border: 1px solid #d1d5db;
-        background: #ffffff;
-        color: #475569;
+        border: 1px solid #475569;
+        background: #273449;
+        color: #CBD5E1;
         text-decoration: none;
         font-size: 13px;
         font-weight: 600;
@@ -246,9 +273,9 @@
     }
 
     .edit-btn-cancel:hover {
-        color: #334155;
-        background: #f8fafc;
-        border-color: #cbd5e1;
+        color: #F8FAFC;
+        background: #374151;
+        border-color: #64748B;
     }
 
     .edit-btn-save {
@@ -259,8 +286,8 @@
         min-height: 40px;
         padding: 9px 17px;
         border-radius: 8px;
-        border: 1px solid #ea580c;
-        background: #ea580c;
+        border: 1px solid #EA580C;
+        background: #EA580C;
         color: #ffffff;
         font-size: 13px;
         font-weight: 600;
@@ -269,25 +296,29 @@
     }
 
     .edit-btn-save:hover {
-        background: #c2410c;
-        border-color: #c2410c;
+        background: #C2410C;
+        border-color: #C2410C;
     }
 
 
     /* =========================================================
        STAT CARD
-       ICON ORANGE
     ========================================================= */
 
     .area-stat-card {
         display: flex;
         align-items: center;
         gap: 14px;
-        background: #ffffff;
-        border: 1px solid #e5e7eb;
+        background: linear-gradient(
+            135deg,
+            #1F2937 0%,
+            #27364A 100%
+        );
+        border: 1px solid #374151;
         border-radius: 12px;
         padding: 18px 20px;
         margin-bottom: 20px;
+        box-shadow: 0 8px 24px rgba(15,23,42,.10);
     }
 
     .area-stat-icon {
@@ -297,35 +328,36 @@
         align-items: center;
         justify-content: center;
         border-radius: 10px;
-        background: #EA580C;
+        background: linear-gradient(135deg, #EA580C, #F97316);
         color: #ffffff;
         font-size: 19px;
         flex-shrink: 0;
+        box-shadow: 0 4px 12px rgba(234,88,12,.2);
     }
 
     .area-stat-label {
         font-size: 12px;
-        color: #64748b;
+        color: #9CA3AF;
         margin-bottom: 3px;
     }
 
     .area-stat-value {
         font-size: 21px;
         font-weight: 700;
-        color: #111827;
+        color: #F8FAFC;
     }
 
 
     /* =========================================================
        TABLE CARD
-       WARNA ASLI TETAP
     ========================================================= */
 
     .area-table-card {
-        background: #ffffff;
-        border: 1px solid #e5e7eb;
+        background: #1F2937;
+        border: 1px solid #374151;
         border-radius: 14px;
         overflow: hidden;
+        box-shadow: 0 8px 24px rgba(15,23,42,.10);
     }
 
     .area-table-header {
@@ -334,20 +366,21 @@
         justify-content: space-between;
         gap: 15px;
         padding: 19px 22px;
-        border-bottom: 1px solid #e5e7eb;
+        border-bottom: 1px solid #374151;
+        background: #202B39;
     }
 
     .area-table-title {
         margin: 0;
         font-size: 17px;
         font-weight: 700;
-        color: #111827;
+        color: #F8FAFC;
     }
 
     .area-table-description {
         margin: 4px 0 0;
         font-size: 13px;
-        color: #64748b;
+        color: #9CA3AF;
     }
 
     .area-count-badge {
@@ -358,8 +391,9 @@
         height: 28px;
         padding: 0 9px;
         border-radius: 999px;
-        background: #dbeafe;
-        color: #1d4ed8;
+        background: rgba(234,88,12,.15);
+        border: 1px solid rgba(249,115,22,.25);
+        color: #FDBA74;
         font-size: 12px;
         font-weight: 700;
     }
@@ -377,20 +411,20 @@
 
     .area-table thead th {
         padding: 13px 16px;
-        background: #f8fafc;
-        color: #64748b;
+        background: #111827;
+        color: #9CA3AF;
         font-size: 11px;
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: .03em;
-        border-bottom: 1px solid #e5e7eb;
+        border-bottom: 1px solid #374151;
         white-space: nowrap;
     }
 
     .area-table tbody td {
         padding: 15px 16px;
-        border-bottom: 1px solid #f1f5f9;
-        color: #374151;
+        border-bottom: 1px solid #374151;
+        color: #CBD5E1;
         font-size: 13px;
         vertical-align: middle;
     }
@@ -399,34 +433,43 @@
         border-bottom: none;
     }
 
+    .area-table tbody tr {
+        transition: background .2s ease;
+    }
+
     .area-table tbody tr:hover {
-        background: #fafafa;
+        background: #273449;
     }
 
     .vehicle-plate {
         font-weight: 700;
-        color: #111827;
+        color: #F8FAFC;
         white-space: nowrap;
     }
 
     .vehicle-type {
-        color: #475569;
+        color: #CBD5E1;
     }
 
     .vehicle-driver {
         font-weight: 500;
-        color: #334155;
+        color: #E5E7EB;
     }
 
     .vehicle-purpose {
-        color: #475569;
+        color: #CBD5E1;
         max-width: 180px;
     }
 
     .vehicle-time {
-        color: #64748b;
+        color: #9CA3AF;
         white-space: nowrap;
     }
+
+
+    /* =========================================================
+       STATUS BADGE
+    ========================================================= */
 
     .status-badge {
         display: inline-flex;
@@ -434,8 +477,9 @@
         gap: 5px;
         padding: 5px 9px;
         border-radius: 999px;
-        background: #dcfce7;
-        color: #15803d;
+        background: rgba(34,197,94,.12);
+        border: 1px solid rgba(74,222,128,.22);
+        color: #4ADE80;
         font-size: 11px;
         font-weight: 600;
         white-space: nowrap;
@@ -448,7 +492,6 @@
 
     /* =========================================================
        AKSI
-       WARNA ASLI TETAP
     ========================================================= */
 
     .action-group {
@@ -473,36 +516,39 @@
     }
 
     .action-edit {
-        color: #2563eb;
-        background: #eff6ff;
-        border-color: #dbeafe;
+        color: #93C5FD;
+        background: rgba(59,130,246,.12);
+        border-color: rgba(96,165,250,.2);
     }
 
     .action-edit:hover {
-        color: #1d4ed8;
-        background: #dbeafe;
+        color: #BFDBFE;
+        background: rgba(59,130,246,.24);
+        border-color: #3B82F6;
     }
 
     .action-exit {
-        color: #16a34a;
-        background: #f0fdf4;
-        border-color: #dcfce7;
+        color: #4ADE80;
+        background: rgba(34,197,94,.12);
+        border-color: rgba(74,222,128,.2);
     }
 
     .action-exit:hover {
-        color: #15803d;
-        background: #dcfce7;
+        color: #86EFAC;
+        background: rgba(34,197,94,.24);
+        border-color: #22C55E;
     }
 
     .action-delete {
-        color: #dc2626;
-        background: #fef2f2;
-        border-color: #fee2e2;
+        color: #FCA5A5;
+        background: rgba(239,68,68,.12);
+        border-color: rgba(248,113,113,.2);
     }
 
     .action-delete:hover {
-        color: #b91c1c;
-        background: #fee2e2;
+        color: #FECACA;
+        background: rgba(239,68,68,.24);
+        border-color: #EF4444;
     }
 
     .action-form {
@@ -528,8 +574,9 @@
         align-items: center;
         justify-content: center;
         border-radius: 14px;
-        background: #f1f5f9;
-        color: #94a3b8;
+        background: #273449;
+        border: 1px solid #374151;
+        color: #94A3B8;
         font-size: 23px;
     }
 
@@ -537,13 +584,13 @@
         margin: 0 0 5px;
         font-size: 16px;
         font-weight: 700;
-        color: #334155;
+        color: #F8FAFC;
     }
 
     .area-empty-text {
         margin: 0;
         font-size: 13px;
-        color: #64748b;
+        color: #9CA3AF;
     }
 
 

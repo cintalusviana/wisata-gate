@@ -9,6 +9,7 @@
 
     .gate-entry-page {
         width: 100%;
+        color: #e5e7eb;
     }
 
     /* =========================================================
@@ -16,19 +17,35 @@
     ========================================================= */
 
     .entry-header {
-        background: #ffffff;
-        border: 1px solid #eadfd6;
-        border-radius: 16px;
-        padding: 26px 30px;
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(135deg, #17202b 0%, #1f2937 55%, #27364a 100%);
+        border: 1px solid #374151;
+        border-radius: 18px;
+        padding: 30px 32px;
         margin-bottom: 24px;
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 24px;
-        box-shadow: 0 3px 12px rgba(80, 50, 30, 0.04);
+        box-shadow: 0 10px 28px rgba(15, 23, 42, .12);
+    }
+
+    .entry-header::after {
+        content: "";
+        position: absolute;
+        width: 260px;
+        height: 260px;
+        right: -100px;
+        top: -170px;
+        border: 1px solid rgba(255,255,255,.07);
+        border-radius: 50%;
+        pointer-events: none;
     }
 
     .entry-header-left {
+        position: relative;
+        z-index: 1;
         min-width: 0;
     }
 
@@ -41,50 +58,52 @@
 
     .entry-header-left h1 {
         margin: 0;
-        font-size: 32px;
+        font-size: 30px;
         line-height: 1.2;
         font-weight: 800;
-        color: #1f2933;
-        letter-spacing: -0.7px;
+        color: #ffffff;
+        letter-spacing: -.7px;
     }
 
     .entry-badge {
         display: inline-flex;
         align-items: center;
-        gap: 6px;
+        gap: 7px;
         padding: 8px 13px;
         border-radius: 8px;
-        background: #fff7ed;
-        border: 1px solid #fed7aa;
-        color: #c2410c;
-        font-size: 12px;
+        background: rgba(234, 88, 12, .15);
+        border: 1px solid rgba(251, 146, 60, .35);
+        color: #fdba74;
+        font-size: 11px;
         font-weight: 800;
     }
 
     .entry-header-left p {
-        margin: 9px 0 0;
-        color: #718096;
-        font-size: 14px;
-        line-height: 1.5;
-    }
-
-    .officer-info {
-        flex-shrink: 0;
-        text-align: right;
+        margin: 10px 0 0;
+        color: #9ca3af;
         font-size: 13px;
-        color: #718096;
         line-height: 1.6;
     }
 
+    .officer-info {
+        position: relative;
+        z-index: 1;
+        flex-shrink: 0;
+        text-align: right;
+        font-size: 12px;
+        color: #9ca3af;
+        line-height: 1.7;
+    }
+
     .officer-info strong {
-        color: #374151;
+        color: #f9fafb;
         font-weight: 800;
     }
 
     .officer-status {
         margin-top: 5px;
-        color: #15803d;
-        font-size: 12px;
+        color: #4ade80;
+        font-size: 11px;
         font-weight: 700;
     }
 
@@ -102,20 +121,20 @@
         padding: 13px 16px;
         margin-bottom: 20px;
         border-radius: 10px;
-        font-size: 13px;
+        font-size: 12px;
         font-weight: 600;
     }
 
     .entry-alert-danger {
-        color: #991b1b;
-        background: #fef2f2;
-        border: 1px solid #fecaca;
+        color: #fca5a5;
+        background: #3b2025;
+        border: 1px solid #7f3038;
     }
 
     .entry-alert-success {
-        color: #166534;
-        background: #f0fdf4;
-        border: 1px solid #bbf7d0;
+        color: #86efac;
+        background: #17352c;
+        border: 1px solid #28634b;
     }
 
     /* =========================================================
@@ -124,17 +143,17 @@
 
     .entry-layout {
         display: grid;
-        grid-template-columns: minmax(0, 1.4fr) minmax(330px, 0.9fr);
-        gap: 24px;
+        grid-template-columns: minmax(0, 1.4fr) minmax(330px, .9fr);
+        gap: 22px;
         align-items: start;
     }
 
     .entry-card {
-        background: #ffffff;
-        border: 1px solid #eadfd6;
+        background: #1f2937;
+        border: 1px solid #374151;
         border-radius: 16px;
         overflow: hidden;
-        box-shadow: 0 3px 12px rgba(80, 50, 30, 0.04);
+        box-shadow: 0 5px 18px rgba(15, 23, 42, .10);
     }
 
     /* =========================================================
@@ -142,7 +161,7 @@
     ========================================================= */
 
     .entry-form {
-        padding: 32px;
+        padding: 30px;
     }
 
     .form-section {
@@ -152,39 +171,40 @@
     .form-label-custom {
         display: block;
         margin-bottom: 9px;
-        color: #374151;
-        font-size: 13px;
+        color: #e5e7eb;
+        font-size: 11px;
         font-weight: 800;
         text-transform: uppercase;
-        letter-spacing: 0.025em;
+        letter-spacing: .04em;
     }
 
     .required {
-        color: #dc2626;
+        color: #fb923c;
     }
 
     .form-control-custom {
         width: 100%;
         height: 46px;
         padding: 0 14px;
-        border: 1px solid #d6d3d1;
+        border: 1px solid #4b5563;
         border-radius: 9px;
         outline: none;
-        background: #fafaf9;
-        color: #1f2933;
-        font-size: 14px;
-        transition: all 0.2s ease;
+        background: #111827;
+        color: #f9fafb;
+        font-size: 13px;
+        transition: all .2s ease;
         box-sizing: border-box;
     }
 
     .form-control-custom::placeholder {
-        color: #a8a29e;
+        color: #6b7280;
     }
 
     .form-control-custom:focus {
-        border-color: #ea580c;
-        background: #ffffff;
-        box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.10);
+        border-color: #f97316;
+        background: #17202b;
+        color: #ffffff;
+        box-shadow: 0 0 0 3px rgba(249, 115, 22, .13);
     }
 
     /* =========================================================
@@ -192,26 +212,27 @@
     ========================================================= */
 
     .plate-input {
-        height: 64px;
+        height: 62px;
         border: 2px solid #ea580c;
-        background: #fffaf5;
+        background: #17202b;
         font-size: 21px;
         font-weight: 800;
         letter-spacing: 1.5px;
         text-transform: uppercase;
-        color: #1f2933;
+        color: #ffffff;
     }
 
     .plate-input:focus {
-        border-color: #c2410c;
-        background: #ffffff;
-        box-shadow: 0 0 0 4px rgba(234, 88, 12, 0.10);
+        border-color: #fb923c;
+        background: #111827;
+        color: #ffffff;
+        box-shadow: 0 0 0 4px rgba(234, 88, 12, .14);
     }
 
     .plate-help {
         margin-top: 7px;
-        color: #9a8f87;
-        font-size: 11px;
+        color: #9ca3af;
+        font-size: 10px;
         line-height: 1.5;
     }
 
@@ -242,27 +263,32 @@
         align-items: center;
         justify-content: center;
         text-align: center;
-        border: 1px solid #ded8d3;
+        border: 1px solid #4b5563;
         border-radius: 8px;
-        background: #fafaf9;
-        color: #57534e;
-        font-size: 12px;
+        background: #111827;
+        color: #cbd5e1;
+        font-size: 11px;
         font-weight: 700;
         cursor: pointer;
-        transition: all 0.2s ease;
+        transition: all .2s ease;
     }
 
     .vehicle-type-option label:hover {
-        border-color: #fdba74;
-        background: #fff7ed;
-        color: #c2410c;
+        border-color: #f97316;
+        background: rgba(234, 88, 12, .10);
+        color: #fdba74;
     }
 
     .vehicle-type-option input:checked + label {
         border-color: #ea580c;
         background: #ea580c;
         color: #ffffff;
-        box-shadow: 0 4px 10px rgba(234, 88, 12, 0.16);
+        box-shadow: 0 4px 12px rgba(234, 88, 12, .20);
+    }
+
+    .vehicle-type-option input:focus-visible + label {
+        outline: 2px solid #fdba74;
+        outline-offset: 3px;
     }
 
     /* =========================================================
@@ -276,9 +302,17 @@
     }
 
     .readonly-field {
-        background: #f5f5f4;
-        color: #57534e;
+        background: #273449;
+        border-color: #374151;
+        color: #9ca3af;
         cursor: not-allowed;
+    }
+
+    .readonly-field:focus {
+        background: #273449;
+        border-color: #374151;
+        color: #9ca3af;
+        box-shadow: none;
     }
 
     textarea.form-control-custom {
@@ -297,25 +331,28 @@
         width: 100%;
         min-height: 51px;
         margin-top: 3px;
-        border: 0;
+        border: 1px solid #ea580c;
         border-radius: 10px;
         background: #ea580c;
         color: #ffffff;
-        font-size: 14px;
+        font-size: 13px;
         font-weight: 800;
         cursor: pointer;
-        box-shadow: 0 6px 15px rgba(234, 88, 12, 0.20);
-        transition: all 0.2s ease;
+        box-shadow: 0 6px 15px rgba(234, 88, 12, .20);
+        transition: all .2s ease;
     }
 
     .save-button:hover {
         background: #c2410c;
+        border-color: #c2410c;
         transform: translateY(-1px);
-        box-shadow: 0 8px 18px rgba(194, 65, 12, 0.23);
+        box-shadow: 0 8px 18px rgba(194, 65, 12, .25);
     }
 
     .save-button:disabled {
-        background: #cbd5e1;
+        background: #4b5563;
+        border-color: #4b5563;
+        color: #9ca3af;
         box-shadow: none;
         cursor: not-allowed;
         transform: none;
@@ -324,13 +361,13 @@
     .save-note {
         margin-top: 10px;
         text-align: center;
-        color: #a8a29e;
-        font-size: 11px;
-        line-height: 1.5;
+        color: #9ca3af;
+        font-size: 10px;
+        line-height: 1.6;
     }
 
     .save-note strong {
-        color: #15803d;
+        color: #4ade80;
     }
 
     /* =========================================================
@@ -339,21 +376,21 @@
 
     .flow-card {
         padding: 24px;
-        background: #fffaf5;
+        background: linear-gradient(145deg, #273449 0%, #1f2937 100%);
     }
 
     .flow-title {
         margin: 0 0 7px;
-        color: #1f2933;
-        font-size: 17px;
+        color: #f9fafb;
+        font-size: 16px;
         font-weight: 800;
     }
 
     .flow-subtitle {
-        margin: 0 0 16px;
-        color: #8a817b;
-        font-size: 11px;
-        line-height: 1.5;
+        margin: 0 0 17px;
+        color: #9ca3af;
+        font-size: 10px;
+        line-height: 1.6;
     }
 
     .flow-list {
@@ -364,9 +401,9 @@
     .flow-list li {
         margin-bottom: 12px;
         padding-left: 3px;
-        color: #57534e;
-        font-size: 12px;
-        line-height: 1.55;
+        color: #cbd5e1;
+        font-size: 11px;
+        line-height: 1.6;
     }
 
     .flow-list li:last-child {
@@ -374,12 +411,12 @@
     }
 
     .flow-list li::marker {
-        color: #ea580c;
+        color: #fb923c;
         font-weight: 800;
     }
 
     .flow-list strong {
-        color: #c2410c;
+        color: #fdba74;
     }
 
     /* =========================================================
@@ -392,22 +429,23 @@
 
     .recent-header {
         padding: 19px 21px 15px;
-        border-bottom: 1px solid #eee7e1;
+        border-bottom: 1px solid #374151;
+        background: #273449;
     }
 
     .recent-title {
         margin: 0;
-        color: #1f2933;
-        font-size: 13px;
+        color: #f9fafb;
+        font-size: 12px;
         font-weight: 800;
         text-transform: uppercase;
-        letter-spacing: 0.02em;
+        letter-spacing: .04em;
     }
 
     .recent-subtitle {
         margin: 5px 0 0;
-        color: #9a8f87;
-        font-size: 11px;
+        color: #9ca3af;
+        font-size: 10px;
     }
 
     .recent-list {
@@ -420,7 +458,7 @@
         grid-template-columns: 1fr auto;
         align-items: center;
         gap: 12px;
-        border-bottom: 1px solid #f0ece8;
+        border-bottom: 1px solid #374151;
     }
 
     .recent-item:last-child {
@@ -428,17 +466,17 @@
     }
 
     .recent-plate {
-        color: #1f2933;
+        color: #f9fafb;
         font-family: monospace;
-        font-size: 14px;
+        font-size: 13px;
         font-weight: 800;
-        letter-spacing: 0.5px;
+        letter-spacing: .5px;
     }
 
     .recent-detail {
         margin-top: 4px;
-        color: #8a817b;
-        font-size: 11px;
+        color: #9ca3af;
+        font-size: 10px;
     }
 
     .recent-right {
@@ -446,19 +484,20 @@
     }
 
     .recent-time {
-        color: #1f2933;
+        color: #e5e7eb;
         font-family: monospace;
-        font-size: 13px;
+        font-size: 12px;
         font-weight: 800;
     }
 
     .recent-status {
         display: inline-flex;
         margin-top: 4px;
-        padding: 3px 8px;
+        padding: 4px 8px;
+        border: 1px solid #28634b;
         border-radius: 5px;
-        background: #f0fdf4;
-        color: #15803d;
+        background: #17352c;
+        color: #86efac;
         font-size: 9px;
         font-weight: 800;
     }
@@ -466,15 +505,15 @@
     .empty-recent {
         padding: 30px 10px;
         text-align: center;
-        color: #a8a29e;
-        font-size: 11px;
+        color: #9ca3af;
+        font-size: 10px;
     }
 
     .empty-recent i {
         display: block;
-        margin-bottom: 7px;
-        font-size: 22px;
-        color: #d6d3d1;
+        margin-bottom: 8px;
+        font-size: 23px;
+        color: #6b7280;
     }
 
     /* =========================================================
@@ -487,7 +526,7 @@
         }
 
         .entry-header-left h1 {
-            font-size: 28px;
+            font-size: 27px;
         }
     }
 
@@ -495,7 +534,7 @@
         .entry-header {
             align-items: flex-start;
             flex-direction: column;
-            padding: 21px;
+            padding: 23px;
         }
 
         .officer-info {
@@ -504,7 +543,7 @@
         }
 
         .entry-header-left h1 {
-            font-size: 25px;
+            font-size: 24px;
         }
 
         .vehicle-types {
@@ -523,8 +562,8 @@
 
     @media (max-width: 480px) {
         .entry-header {
-            padding: 18px;
-            border-radius: 12px;
+            padding: 19px;
+            border-radius: 14px;
         }
 
         .entry-header-left h1 {
@@ -538,7 +577,7 @@
         .entry-title-row {
             align-items: flex-start;
             flex-direction: column;
-            gap: 8px;
+            gap: 9px;
         }
 
         .entry-form {
@@ -574,7 +613,6 @@
     }
 </style>
 
-
 <div class="gate-entry-page">
 
     {{-- =====================================================
@@ -605,7 +643,6 @@
 
         </div>
 
-
         <div class="officer-info">
 
             <div>
@@ -621,7 +658,6 @@
         </div>
 
     </div>
-
 
     {{-- =====================================================
          ALERT
@@ -639,7 +675,6 @@
 
     @endif
 
-
     @if (session('success'))
 
         <div class="entry-alert entry-alert-success">
@@ -651,7 +686,6 @@
         </div>
 
     @endif
-
 
     {{-- =====================================================
          MAIN CONTENT
@@ -674,10 +708,7 @@
 
                 @csrf
 
-
-                {{-- =================================================
-                     NOMOR PLAT
-                ================================================== --}}
+                {{-- NOMOR PLAT --}}
 
                 <div class="form-section">
 
@@ -707,10 +738,7 @@
 
                 </div>
 
-
-                {{-- =================================================
-                     JENIS KENDARAAN
-                ================================================== --}}
+                {{-- JENIS KENDARAAN --}}
 
                 <div class="form-section">
 
@@ -765,10 +793,7 @@
 
                 </div>
 
-
-                {{-- =================================================
-                     PENGEMUDI + TUJUAN
-                ================================================== --}}
+                {{-- PENGEMUDI + TUJUAN --}}
 
                 <div class="form-two-column">
 
@@ -794,7 +819,6 @@
 
                     </div>
 
-
                     <div class="form-section">
 
                         <label
@@ -819,10 +843,7 @@
 
                 </div>
 
-
-                {{-- =================================================
-                     WAKTU + PETUGAS
-                ================================================== --}}
+                {{-- WAKTU + PETUGAS --}}
 
                 <div class="form-two-column">
 
@@ -849,7 +870,6 @@
 
                     </div>
 
-
                     <div class="form-section">
 
                         <label
@@ -871,10 +891,7 @@
 
                 </div>
 
-
-                {{-- =================================================
-                     CATATAN
-                ================================================== --}}
+                {{-- CATATAN --}}
 
                 <div class="form-section">
 
@@ -894,10 +911,7 @@
 
                 </div>
 
-
-                {{-- =================================================
-                     BUTTON
-                ================================================== --}}
+                {{-- BUTTON --}}
 
                 <button
                     type="submit"
@@ -925,16 +939,13 @@
 
         </div>
 
-
         {{-- =================================================
              SIDEBAR KANAN
         ================================================== --}}
 
         <div>
 
-            {{-- =================================================
-                 ALUR MASUK
-            ================================================== --}}
+            {{-- ALUR MASUK --}}
 
             <div class="entry-card flow-card">
 
@@ -977,10 +988,7 @@
 
             </div>
 
-
-            {{-- =================================================
-                 5 KENDARAAN TERAKHIR
-            ================================================== --}}
+            {{-- 5 KENDARAAN TERAKHIR --}}
 
             <div class="entry-card recent-card">
 
@@ -1032,9 +1040,7 @@
                                 </div>
 
                                 <div class="recent-status">
-
                                     {{ $log->status }}
-
                                 </div>
 
                             </div>
@@ -1063,9 +1069,7 @@
 
 </div>
 
-
 <script>
-
 document.addEventListener('DOMContentLoaded', function () {
 
     const plateInput =
@@ -1076,7 +1080,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
     const gateEntryForm =
         document.getElementById('gateEntryForm');
-
 
     /*
     |--------------------------------------------------------------------------
@@ -1091,7 +1094,6 @@ document.addEventListener('DOMContentLoaded', function () {
     ) {
         return;
     }
-
 
     /*
     |--------------------------------------------------------------------------
@@ -1109,7 +1111,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
         }
     );
-
 
     /*
     |--------------------------------------------------------------------------
@@ -1132,7 +1133,6 @@ document.addEventListener('DOMContentLoaded', function () {
             const driverName =
                 document.getElementById('driver_name').value.trim();
 
-
             /*
             | Nomor plat wajib diisi
             */
@@ -1151,7 +1151,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
             }
 
-
             /*
             | Jenis kendaraan wajib dipilih
             */
@@ -1167,7 +1166,6 @@ document.addEventListener('DOMContentLoaded', function () {
                 return;
 
             }
-
 
             /*
             | Nama pengemudi wajib diisi
@@ -1189,7 +1187,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
             }
 
-
             /*
             | Cegah klik dua kali
             */
@@ -1204,7 +1201,6 @@ document.addEventListener('DOMContentLoaded', function () {
     );
 
 });
-
 </script>
 
 @endsection

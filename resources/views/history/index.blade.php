@@ -3,22 +3,32 @@
 @section('title', 'Riwayat Kendaraan')
 
 @section('content')
+
 @php
-    $historyTotal = $histories->count();
     $showAllHistory = request()->boolean('all');
+
+    // Data riwayat menggunakan Eloquent Collection.
+    $historyTotal = $histories->count();
+    $insideTotal = $histories->where('status', 'Di Dalam')->count();
+    $exitedTotal = $histories->where('status', 'Sudah Keluar')->count();
 @endphp
 
 <style>
     .history-page {
-        --orange: #ea580c;
-        --blue: #2563eb;
-        --green: #16a34a;
-        --red: #dc2626;
-        --border: #e5e7eb;
-        --muted: #6b7280;
-        --text: #111827;
-        color: var(--text);
+        --orange: var(--primary, #ea580c);
+        --orange-hover: var(--primary-hover, #c2410c);
+        --card-bg: var(--card, #ffffff);
+        --page-border: var(--border, #e5e7eb);
+        --text-main: var(--text, #111827);
+        --text-secondary: var(--text-secondary, #6b7280);
+        --text-muted: var(--text-muted, #9ca3af);
+        --input-bg: var(--input-bg, #ffffff);
+        color: var(--text-main);
         font-family: 'Inter', sans-serif;
+        width: 100%;
+        max-width: 1500px;
+        margin: 0 auto;
+        font-size: 13px;
     }
 
     .history-page *,
@@ -41,22 +51,22 @@
 
     .history-header {
         align-items: flex-start;
-        margin-bottom: 24px;
+        margin-bottom: 22px;
     }
 
     .history-header h1 {
         margin: 0 0 8px;
-        color: var(--text);
-        font-size: 27px;
-        font-weight: 750;
+        color: var(--text-main);
+        font-size: 25px;
+        font-weight: 800;
         letter-spacing: -.5px;
     }
 
     .history-header p,
     .history-card-header p {
         margin: 0;
-        color: var(--muted);
-        font-size: 12px;
+        color: var(--text-secondary);
+        font-size: 11px;
         line-height: 1.7;
     }
 
@@ -73,12 +83,12 @@
         align-items: center;
         justify-content: center;
         gap: 8px;
-        min-height: 39px;
+        min-height: 37px;
         padding: 9px 13px;
         border: 1px solid transparent;
         border-radius: 8px;
         font-family: inherit;
-        font-size: 12px;
+        font-size: 11px;
         font-weight: 700;
         text-decoration: none;
         white-space: nowrap;
@@ -99,20 +109,20 @@
 
     .history-btn-orange:hover {
         color: #fff;
-        background: #c2410c;
-        border-color: #c2410c;
+        background: var(--orange-hover);
+        border-color: var(--orange-hover);
     }
 
     .history-btn-blue {
         color: #fff;
-        background: var(--blue);
-        border-color: var(--blue);
+        background: #2563eb;
+        border-color: #2563eb;
     }
 
     .history-btn-green {
         color: #fff;
-        background: var(--green);
-        border-color: var(--green);
+        background: #16a34a;
+        border-color: #16a34a;
     }
 
     .history-btn-green:hover {
@@ -122,8 +132,8 @@
 
     .history-btn-red {
         color: #fff !important;
-        background: var(--red) !important;
-        border-color: var(--red) !important;
+        background: #dc2626 !important;
+        border-color: #dc2626 !important;
     }
 
     .history-btn-red:hover {
@@ -132,17 +142,18 @@
     }
 
     .history-btn-light {
-        color: #374151;
-        background: #fff;
-        border-color: #d1d5db;
+        color: var(--text-secondary);
+        background: var(--card-bg);
+        border-color: var(--page-border);
     }
 
     .history-btn-light:hover {
-        color: #111827;
-        background: #f9fafb;
-        border-color: #9ca3af;
+        color: var(--text-main);
+        background: rgba(148, 163, 184, .12);
+        border-color: var(--text-muted);
     }
 
+    /* SUMMARY CARDS */
     .history-summary {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -155,62 +166,76 @@
         align-items: center;
         gap: 14px;
         min-width: 0;
+        min-height: 112px;
         padding: 19px;
-        background: #fff;
-        border: 1px solid var(--border);
-        border-radius: 12px;
+        background: var(--card-bg);
+        border: 1px solid var(--page-border);
+        border-radius: 13px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, .035);
+        transition: .2s ease;
+    }
+
+    .history-summary-card:hover {
+        transform: translateY(-2px);
     }
 
     .history-summary-icon {
         display: grid;
         place-items: center;
-        width: 45px;
-        height: 45px;
+        width: 43px;
+        height: 43px;
         flex-shrink: 0;
         color: var(--summary-color);
         background: var(--summary-bg);
         border-radius: 10px;
-        font-size: 19px;
+        font-size: 18px;
     }
 
     .history-summary-info small {
         display: block;
-        margin-bottom: 5px;
-        color: var(--muted);
-        font-size: 11px;
+        margin-bottom: 6px;
+        color: var(--text-secondary);
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: .02em;
     }
 
     .history-summary-info strong {
-        color: var(--text);
-        font-size: 23px;
-        font-weight: 750;
+        color: var(--text-main);
+        font-size: 28px;
+        line-height: 1.1;
+        font-weight: 800;
     }
 
+    /* MAIN CARD */
     .history-card {
+        min-width: 0;
         overflow: hidden;
-        background: #fff;
-        border: 1px solid var(--border);
-        border-radius: 12px;
+        background: var(--card-bg);
+        border: 1px solid var(--page-border);
+        border-radius: 14px;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, .035);
     }
 
     .history-card-header {
         padding: 19px 22px;
-        border-bottom: 1px solid var(--border);
+        border-bottom: 1px solid var(--page-border);
     }
 
     .history-card-header h2 {
-        margin: 0 0 5px;
-        color: var(--text);
+        margin: 0 0 6px;
+        color: var(--text-main);
         font-size: 15px;
-        font-weight: 750;
+        font-weight: 800;
     }
 
+    /* FILTER */
     .history-filters {
         display: grid;
         grid-template-columns: minmax(220px, 1.6fr) minmax(140px, .8fr) minmax(140px, .8fr) auto;
         gap: 10px;
-        padding: 17px 22px;
-        border-bottom: 1px solid var(--border);
+        padding: 16px 22px;
+        border-bottom: 1px solid var(--page-border);
     }
 
     .history-filter-control {
@@ -222,7 +247,7 @@
         position: absolute;
         top: 50%;
         left: 12px;
-        color: #9ca3af;
+        color: var(--text-muted);
         font-size: 13px;
         pointer-events: none;
         transform: translateY(-50%);
@@ -232,15 +257,16 @@
     .history-filter-control select,
     .history-form-control {
         width: 100%;
-        min-height: 41px;
+        min-height: 39px;
         padding: 9px 12px;
-        color: #111827;
-        background: #fff;
-        border: 1px solid #d1d5db;
+        color: var(--text-main);
+        background: var(--input-bg);
+        border: 1px solid var(--page-border);
         border-radius: 8px;
         outline: none;
         font-family: inherit;
-        font-size: 12px;
+        font-size: 11px;
+        color-scheme: light;
     }
 
     .history-filter-control input[type="text"] {
@@ -259,23 +285,29 @@
         align-items: center;
         justify-content: center;
         gap: 7px;
-        min-height: 41px;
+        min-height: 39px;
         padding: 0 13px;
-        color: #374151;
-        background: #fff;
-        border: 1px solid #d1d5db;
+        color: var(--text-secondary);
+        background: var(--card-bg);
+        border: 1px solid var(--page-border);
         border-radius: 8px;
         font-family: inherit;
-        font-size: 11px;
+        font-size: 10px;
         font-weight: 700;
         cursor: pointer;
     }
 
+    .history-reset-btn:hover {
+        color: var(--orange);
+        border-color: var(--orange);
+    }
+
+    /* EDIT PANEL */
     .history-edit-panel {
         margin: 20px 22px;
         overflow: hidden;
-        background: #fff;
-        border: 1px solid #bbf7d0;
+        background: var(--card-bg);
+        border: 1px solid rgba(22, 163, 74, .35);
         border-radius: 12px;
         scroll-margin-top: 24px;
     }
@@ -285,33 +317,33 @@
         align-items: center;
         gap: 12px;
         padding: 16px 19px;
-        background: #f0fdf4;
-        border-bottom: 1px solid #bbf7d0;
+        background: rgba(22, 163, 74, .08);
+        border-bottom: 1px solid rgba(22, 163, 74, .25);
     }
 
     .history-edit-panel-icon {
         display: grid;
         place-items: center;
-        width: 40px;
-        height: 40px;
+        width: 39px;
+        height: 39px;
         flex-shrink: 0;
-        color: #15803d;
-        background: #dcfce7;
+        color: #16a34a;
+        background: rgba(22, 163, 74, .13);
         border-radius: 9px;
-        font-size: 17px;
+        font-size: 16px;
     }
 
     .history-edit-panel-header h3 {
         margin: 0 0 4px;
-        color: #166534;
-        font-size: 14px;
-        font-weight: 750;
+        color: #16a34a;
+        font-size: 13px;
+        font-weight: 800;
     }
 
     .history-edit-panel-header p {
         margin: 0;
-        color: #4b7b5b;
-        font-size: 11px;
+        color: var(--text-secondary);
+        font-size: 10px;
     }
 
     .history-edit-panel-body {
@@ -321,7 +353,7 @@
     .history-edit-grid {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 17px;
+        gap: 16px;
     }
 
     .history-form-group {
@@ -331,18 +363,18 @@
     .history-form-group label {
         display: block;
         margin-bottom: 7px;
-        color: #374151;
-        font-size: 11px;
+        color: var(--text-secondary);
+        font-size: 10px;
         font-weight: 700;
     }
 
     .history-required {
-        color: var(--red);
+        color: #dc2626;
     }
 
     .history-form-control {
-        min-height: 42px;
-        font-size: 12px;
+        min-height: 41px;
+        font-size: 11px;
     }
 
     textarea.history-form-control {
@@ -357,7 +389,7 @@
     .history-form-hint {
         display: block;
         margin-top: 6px;
-        color: #9ca3af;
+        color: var(--text-muted);
         font-size: 10px;
     }
 
@@ -368,13 +400,15 @@
         flex-wrap: wrap;
         gap: 8px;
         padding: 14px 21px;
-        background: #f9fafb;
-        border-top: 1px solid var(--border);
+        background: rgba(148, 163, 184, .06);
+        border-top: 1px solid var(--page-border);
     }
 
+    /* TABLE */
     .history-table-wrap {
         width: 100%;
         overflow-x: auto;
+        scrollbar-width: thin;
     }
 
     .history-table {
@@ -384,27 +418,27 @@
     }
 
     .history-table th {
-        padding: 13px 15px;
-        color: #6b7280;
-        background: #f9fafb;
-        border-bottom: 1px solid var(--border);
+        padding: 12px 15px;
+        color: var(--text-secondary);
+        background: rgba(148, 163, 184, .08);
+        border-bottom: 1px solid var(--page-border);
         font-size: 10px;
-        font-weight: 750;
+        font-weight: 800;
         text-align: left;
         white-space: nowrap;
     }
 
     .history-table td {
-        padding: 14px 15px;
-        color: #374151;
-        border-bottom: 1px solid #f1f5f9;
+        padding: 13px 15px;
+        color: var(--text-secondary);
+        border-bottom: 1px solid var(--page-border);
         font-size: 11px;
         vertical-align: middle;
         white-space: nowrap;
     }
 
     .history-table tbody tr:hover {
-        background: #fafafa;
+        background: rgba(234, 88, 12, .035);
     }
 
     .history-table tbody tr:last-child td {
@@ -412,16 +446,16 @@
     }
 
     .history-number {
-        color: #9ca3af;
+        color: var(--text-muted);
         font-weight: 700;
     }
 
     .history-plate {
         display: inline-flex;
         padding: 6px 9px;
-        color: #1e40af;
-        background: #eff6ff;
-        border: 1px solid #bfdbfe;
+        color: #2563eb;
+        background: rgba(37, 99, 235, .09);
+        border: 1px solid rgba(37, 99, 235, .2);
         border-radius: 6px;
         font-size: 10px;
         font-weight: 800;
@@ -429,12 +463,12 @@
 
     .history-vehicle-type,
     .history-driver-name {
-        color: #374151;
-        font-weight: 650;
+        color: var(--text-main);
+        font-weight: 700;
     }
 
     .history-purpose {
-        color: #6b7280;
+        color: var(--text-secondary);
     }
 
     .history-time {
@@ -444,18 +478,18 @@
     }
 
     .history-time-date {
-        color: #374151;
+        color: var(--text-main);
         font-size: 10px;
         font-weight: 700;
     }
 
     .history-time-hour {
-        color: #9ca3af;
+        color: var(--text-muted);
         font-size: 10px;
     }
 
     .history-officer {
-        color: #4b5563;
+        color: var(--text-secondary);
         font-size: 10px;
         font-weight: 600;
     }
@@ -479,32 +513,33 @@
     }
 
     .history-status-inside {
-        color: #c2410c;
-        background: #fff7ed;
+        color: #ea580c;
+        background: rgba(234, 88, 12, .12);
     }
 
     .history-status-exited {
-        color: #15803d;
-        background: #f0fdf4;
+        color: #16a34a;
+        background: rgba(22, 163, 74, .12);
     }
 
+    /* ACTION BUTTONS */
     .history-action-btn {
         display: inline-grid;
         place-items: center;
-        width: 31px;
-        height: 31px;
+        width: 30px;
+        height: 30px;
         padding: 0;
         border: 1px solid transparent;
         border-radius: 7px;
-        font-size: 13px;
+        font-size: 12px;
         cursor: pointer;
         transition: .2s ease;
     }
 
     .history-action-detail {
-        color: #2563eb;
-        background: #eff6ff;
-        border-color: #dbeafe;
+        color: #3b82f6;
+        background: rgba(59, 130, 246, .1);
+        border-color: rgba(59, 130, 246, .2);
     }
 
     .history-action-detail:hover {
@@ -513,9 +548,9 @@
     }
 
     .history-action-edit {
-        color: #15803d;
-        background: #f0fdf4;
-        border-color: #bbf7d0;
+        color: #16a34a;
+        background: rgba(22, 163, 74, .1);
+        border-color: rgba(22, 163, 74, .2);
     }
 
     .history-action-edit:hover {
@@ -524,9 +559,9 @@
     }
 
     .history-action-delete {
-        color: #dc2626;
-        background: #fef2f2;
-        border-color: #fecaca;
+        color: #ef4444;
+        background: rgba(239, 68, 68, .1);
+        border-color: rgba(239, 68, 68, .2);
     }
 
     .history-action-delete:hover {
@@ -534,6 +569,7 @@
         background: #dc2626;
     }
 
+    /* EMPTY STATE */
     .history-empty {
         padding: 45px 20px !important;
         text-align: center;
@@ -543,33 +579,33 @@
     .history-empty-icon {
         display: grid;
         place-items: center;
-        width: 54px;
-        height: 54px;
+        width: 52px;
+        height: 52px;
         margin: 0 auto 13px;
-        color: #9ca3af;
-        background: #f3f4f6;
-        border-radius: 13px;
-        font-size: 23px;
+        color: var(--text-muted);
+        background: rgba(148, 163, 184, .12);
+        border-radius: 12px;
+        font-size: 22px;
     }
 
     .history-empty h3 {
         margin: 0 0 6px;
-        color: #374151;
-        font-size: 14px;
-        font-weight: 750;
+        color: var(--text-main);
+        font-size: 13px;
+        font-weight: 800;
     }
 
     .history-empty p {
         margin: 0;
-        color: #9ca3af;
-        font-size: 11px;
+        color: var(--text-muted);
+        font-size: 10px;
         line-height: 1.6;
     }
 
     .history-result-info {
         padding: 13px 22px;
-        color: #9ca3af;
-        border-top: 1px solid var(--border);
+        color: var(--text-muted);
+        border-top: 1px solid var(--page-border);
         font-size: 10px;
     }
 
@@ -577,23 +613,25 @@
         display: flex;
         justify-content: flex-end;
         padding: 11px 22px;
-        border-top: 1px solid var(--border);
+        border-top: 1px solid var(--page-border);
     }
 
     .history-view-all-wrap .history-btn {
-        min-height: 33px;
+        min-height: 32px;
         padding: 6px 10px;
-        color: #6b7280;
+        color: var(--text-secondary);
         background: transparent;
-        border-color: #e5e7eb;
+        border-color: var(--page-border);
         font-size: 10px;
     }
 
     .history-view-all-wrap .history-btn:hover {
-        color: #374151;
-        background: #f9fafb;
+        color: var(--orange);
+        border-color: var(--orange);
+        background: rgba(234, 88, 12, .06);
     }
 
+    /* MODAL */
     .history-modal .modal-dialog {
         width: calc(100% - 24px);
         max-width: 800px;
@@ -601,8 +639,9 @@
 
     .history-modal .modal-content {
         overflow: hidden;
-        background: #fff;
-        border: 1px solid #e5e7eb;
+        color: var(--text-main);
+        background: var(--card-bg);
+        border: 1px solid var(--page-border);
         border-radius: 13px;
         box-shadow: 0 20px 55px rgba(15, 23, 42, .16);
     }
@@ -612,7 +651,8 @@
         align-items: center;
         gap: 12px;
         padding: 18px 21px;
-        border-bottom: 1px solid #e5e7eb;
+        background: var(--card-bg);
+        border-bottom: 1px solid var(--page-border);
     }
 
     .history-modal-heading {
@@ -625,30 +665,31 @@
     .history-modal-icon {
         display: grid;
         place-items: center;
-        width: 41px;
-        height: 41px;
+        width: 40px;
+        height: 40px;
         flex-shrink: 0;
         color: #2563eb;
-        background: #eff6ff;
-        border-radius: 10px;
-        font-size: 18px;
+        background: rgba(37, 99, 235, .1);
+        border-radius: 9px;
+        font-size: 17px;
     }
 
     .history-modal-heading h5 {
         margin: 0 0 4px;
-        color: #111827;
-        font-size: 14px;
-        font-weight: 750;
+        color: var(--text-main);
+        font-size: 13px;
+        font-weight: 800;
     }
 
     .history-modal-heading p {
         margin: 0;
-        color: #6b7280;
+        color: var(--text-secondary);
         font-size: 10px;
     }
 
     .history-modal .modal-body {
         padding: 21px;
+        background: var(--card-bg);
     }
 
     .history-detail-profile {
@@ -657,33 +698,33 @@
         gap: 13px;
         margin-bottom: 17px;
         padding: 15px;
-        background: #eff6ff;
-        border: 1px solid #dbeafe;
+        background: rgba(37, 99, 235, .08);
+        border: 1px solid rgba(37, 99, 235, .2);
         border-radius: 10px;
     }
 
     .history-detail-profile-icon {
         display: grid;
         place-items: center;
-        width: 46px;
-        height: 46px;
+        width: 44px;
+        height: 44px;
         flex-shrink: 0;
-        color: #2563eb;
-        background: #dbeafe;
-        border-radius: 11px;
-        font-size: 21px;
+        color: #3b82f6;
+        background: rgba(37, 99, 235, .13);
+        border-radius: 10px;
+        font-size: 20px;
     }
 
     .history-detail-plate {
         margin-bottom: 5px;
-        color: #1e3a8a;
+        color: #3b82f6;
         font-size: 15px;
         font-weight: 800;
     }
 
     .history-detail-driver {
-        color: #64748b;
-        font-size: 11px;
+        color: var(--text-secondary);
+        font-size: 10px;
     }
 
     .history-detail-grid {
@@ -696,20 +737,20 @@
         min-width: 0;
         padding: 13px;
         overflow-wrap: anywhere;
-        background: #fff;
-        border: 1px solid #e5e7eb;
+        background: rgba(148, 163, 184, .06);
+        border: 1px solid var(--page-border);
         border-radius: 9px;
     }
 
     .history-detail-label {
         display: block;
         margin-bottom: 7px;
-        color: #9ca3af;
+        color: var(--text-muted);
         font-size: 9px;
     }
 
     .history-detail-value {
-        color: #111827;
+        color: var(--text-main);
         font-size: 11px;
         font-weight: 700;
         line-height: 1.6;
@@ -718,9 +759,9 @@
 
     .history-delete-warning {
         padding: 15px;
-        color: #991b1b;
-        background: #fef2f2;
-        border: 1px solid #fecaca;
+        color: #dc2626;
+        background: rgba(220, 38, 38, .08);
+        border: 1px solid rgba(220, 38, 38, .2);
         border-radius: 9px;
         font-size: 11px;
         line-height: 1.8;
@@ -731,139 +772,145 @@
         font-size: 15px;
     }
 
-    /* DARK MODE */
+    /* DARK MODE - mengikuti Dashboard WisataGate */
+    [data-theme="dark"] .history-page,
     body.dark-mode .history-page {
+        --card-bg: #1f2937;
+        --page-border: #374151;
+        --text-main: #f9fafb;
+        --text-secondary: #d1d5db;
+        --text-muted: #9ca3af;
+        --input-bg: #111827;
         color: #f9fafb;
     }
 
-    body.dark-mode .history-header h1,
-    body.dark-mode .history-summary-info strong,
-    body.dark-mode .history-card-header h2,
-    body.dark-mode .history-driver-name,
-    body.dark-mode .history-vehicle-type {
-        color: #f9fafb;
-    }
-
-    body.dark-mode .history-header p,
-    body.dark-mode .history-card-header p {
-        color: #9ca3af;
-    }
-
+    [data-theme="dark"] .history-summary-card,
+    [data-theme="dark"] .history-card,
+    [data-theme="dark"] .history-edit-panel,
     body.dark-mode .history-summary-card,
     body.dark-mode .history-card,
     body.dark-mode .history-edit-panel {
-        background: #111827;
+        background: #1f2937;
         border-color: #374151;
+        box-shadow: 0 4px 18px rgba(0, 0, 0, .18);
     }
 
+    [data-theme="dark"] .history-card-header,
+    [data-theme="dark"] .history-filters,
+    [data-theme="dark"] .history-result-info,
+    [data-theme="dark"] .history-view-all-wrap,
     body.dark-mode .history-card-header,
     body.dark-mode .history-filters,
-    body.dark-mode .history-edit-panel-footer,
     body.dark-mode .history-result-info,
     body.dark-mode .history-view-all-wrap {
-        background: #111827;
         border-color: #374151;
     }
 
-    body.dark-mode .history-edit-panel-header {
-        background: #052e16;
-        border-color: #166534;
-    }
-
-    body.dark-mode .history-edit-panel-header h3 {
-        color: #bbf7d0;
-    }
-
-    body.dark-mode .history-edit-panel-header p {
-        color: #86efac;
-    }
-
-    body.dark-mode .history-filter-control input,
-    body.dark-mode .history-filter-control select,
-    body.dark-mode .history-form-control {
-        color: #f9fafb;
-        background: #1f2937;
-        border-color: #4b5563;
-    }
-
-    body.dark-mode .history-form-group label {
-        color: #e5e7eb;
-    }
-
+    [data-theme="dark"] .history-table th,
     body.dark-mode .history-table th {
         color: #d1d5db;
-        background: #1f2937;
+        background: rgba(255, 255, 255, .035);
         border-color: #374151;
     }
 
+    [data-theme="dark"] .history-table td,
     body.dark-mode .history-table td {
         color: #d1d5db;
         border-color: #374151;
     }
 
+    [data-theme="dark"] .history-table tbody tr:hover,
     body.dark-mode .history-table tbody tr:hover {
-        background: #1f2937;
+        background: rgba(249, 115, 22, .06);
     }
 
-    body.dark-mode .history-time-date,
-    body.dark-mode .history-officer {
-        color: #e5e7eb;
+    [data-theme="dark"] .history-filter-control input,
+    [data-theme="dark"] .history-filter-control select,
+    [data-theme="dark"] .history-form-control,
+    body.dark-mode .history-filter-control input,
+    body.dark-mode .history-filter-control select,
+    body.dark-mode .history-form-control {
+        color: #f9fafb;
+        background: #111827;
+        border-color: #4b5563;
+        color-scheme: dark;
     }
 
-    body.dark-mode .history-purpose {
-        color: #9ca3af;
-    }
-
+    [data-theme="dark"] .history-reset-btn,
+    [data-theme="dark"] .history-btn-light,
     body.dark-mode .history-reset-btn,
     body.dark-mode .history-btn-light {
         color: #e5e7eb;
-        background: #1f2937;
+        background: #111827;
         border-color: #4b5563;
     }
 
-    body.dark-mode .history-view-all-wrap .history-btn {
-        color: #d1d5db;
-        border-color: #4b5563;
+    [data-theme="dark"] .history-edit-panel-header,
+    body.dark-mode .history-edit-panel-header {
+        background: rgba(22, 163, 74, .1);
+        border-color: rgba(22, 163, 74, .25);
     }
 
-    body.dark-mode .history-view-all-wrap .history-btn:hover {
-        color: #fff;
-        background: #1f2937;
+    [data-theme="dark"] .history-edit-panel-header h3,
+    body.dark-mode .history-edit-panel-header h3 {
+        color: #86efac;
     }
 
-    body.dark-mode .history-modal .modal-content,
-    body.dark-mode .history-modal .modal-body {
+    [data-theme="dark"] .history-edit-panel-footer,
+    body.dark-mode .history-edit-panel-footer {
         background: #111827;
         border-color: #374151;
     }
 
+    [data-theme="dark"] .history-form-group label,
+    body.dark-mode .history-form-group label {
+        color: #e5e7eb;
+    }
+
+    [data-theme="dark"] .history-time-date,
+    [data-theme="dark"] .history-driver-name,
+    [data-theme="dark"] .history-vehicle-type,
+    [data-theme="dark"] .history-officer,
+    body.dark-mode .history-time-date,
+    body.dark-mode .history-driver-name,
+    body.dark-mode .history-vehicle-type,
+    body.dark-mode .history-officer {
+        color: #e5e7eb;
+    }
+
+    [data-theme="dark"] .history-modal .modal-content,
+    [data-theme="dark"] .history-modal .modal-header,
+    [data-theme="dark"] .history-modal .modal-body,
+    [data-theme="dark"] .history-modal .modal-footer,
+    body.dark-mode .history-modal .modal-content,
     body.dark-mode .history-modal .modal-header,
+    body.dark-mode .history-modal .modal-body,
     body.dark-mode .history-modal .modal-footer {
-        background: #1f2937;
-        border-color: #374151;
-    }
-
-    body.dark-mode .history-modal-heading h5,
-    body.dark-mode .history-detail-value {
         color: #f9fafb;
-    }
-
-    body.dark-mode .history-detail-item {
         background: #1f2937;
         border-color: #374151;
     }
 
+    [data-theme="dark"] .history-detail-item,
+    body.dark-mode .history-detail-item {
+        background: #111827;
+        border-color: #374151;
+    }
+
+    [data-theme="dark"] .history-detail-profile,
     body.dark-mode .history-detail-profile {
         background: #172554;
         border-color: #1e40af;
     }
 
+    [data-theme="dark"] .history-detail-plate,
     body.dark-mode .history-detail-plate {
         color: #bfdbfe;
     }
 
-    body.dark-mode .history-detail-driver {
-        color: #9ca3af;
+    [data-theme="dark"] .history-modal .btn-close,
+    body.dark-mode .history-modal .btn-close {
+        filter: invert(1) grayscale(100%) brightness(200%);
     }
 
     @media (max-width: 1050px) {
@@ -880,10 +927,6 @@
 
         .history-header-actions {
             width: 100%;
-        }
-
-        .history-header-actions .history-btn {
-            flex: 1;
         }
 
         .history-summary {
@@ -914,7 +957,7 @@
 
     @media (max-width: 520px) {
         .history-header h1 {
-            font-size: 23px;
+            font-size: 22px;
         }
 
         .history-header-actions {
@@ -922,9 +965,12 @@
             align-items: stretch;
         }
 
-        .history-filters,
-        .history-edit-grid,
         .history-summary {
+            grid-template-columns: 1fr;
+        }
+
+        .history-filters,
+        .history-edit-grid {
             grid-template-columns: 1fr;
         }
 
@@ -974,7 +1020,6 @@
      data-gate-logs-url="{{ url('/gate-logs') }}"
      data-show-all="{{ $showAllHistory ? '1' : '0' }}">
 
-    {{-- HEADER --}}
     <div class="history-header">
         <div>
             <h1>Riwayat Kendaraan</h1>
@@ -999,43 +1044,41 @@
         </div>
     </div>
 
-    {{-- RINGKASAN --}}
     <div class="history-summary">
         <div class="history-summary-card"
-             style="--summary-color:#2563eb;--summary-bg:#eff6ff;">
+             style="--summary-color:#3b82f6;--summary-bg:rgba(59,130,246,.12);">
             <div class="history-summary-icon">
                 <i class="bi bi-clock-history"></i>
             </div>
             <div class="history-summary-info">
-                <small>Total Riwayat</small>
+                <small>TOTAL RIWAYAT</small>
                 <strong>{{ $historyTotal }}</strong>
             </div>
         </div>
 
         <div class="history-summary-card"
-             style="--summary-color:#ea580c;--summary-bg:#fff7ed;">
+             style="--summary-color:#f97316;--summary-bg:rgba(249,115,22,.12);">
             <div class="history-summary-icon">
                 <i class="bi bi-car-front"></i>
             </div>
             <div class="history-summary-info">
-                <small>Masih Di Dalam</small>
-                <strong>{{ $histories->where('status', 'Di Dalam')->count() }}</strong>
+                <small>MASIH DI DALAM</small>
+                <strong>{{ $insideTotal }}</strong>
             </div>
         </div>
 
         <div class="history-summary-card"
-             style="--summary-color:#16a34a;--summary-bg:#f0fdf4;">
+             style="--summary-color:#10b981;--summary-bg:rgba(16,185,129,.12);">
             <div class="history-summary-icon">
                 <i class="bi bi-check-circle"></i>
             </div>
             <div class="history-summary-info">
-                <small>Sudah Keluar</small>
-                <strong>{{ $histories->where('status', 'Sudah Keluar')->count() }}</strong>
+                <small>SUDAH KELUAR</small>
+                <strong>{{ $exitedTotal }}</strong>
             </div>
         </div>
     </div>
 
-    {{-- DAFTAR RIWAYAT --}}
     <div class="history-card">
         <div class="history-card-header">
             <div>
@@ -1044,7 +1087,6 @@
             </div>
         </div>
 
-        {{-- FILTER --}}
         <div class="history-filters">
             <div class="history-filter-control">
                 <i class="bi bi-search"></i>
@@ -1076,7 +1118,6 @@
             </button>
         </div>
 
-        {{-- FORM EDIT --}}
         <section class="history-edit-panel" id="historyEditPanel" hidden>
             <div class="history-edit-panel-header">
                 <div class="history-edit-panel-icon">
@@ -1180,7 +1221,6 @@
             </form>
         </section>
 
-        {{-- TABEL --}}
         <div class="history-table-wrap">
             <table class="history-table">
                 <thead>
@@ -1370,7 +1410,6 @@
             riwayat kendaraan.
         </div>
 
-        {{-- LIHAT SEMUA --}}
         @if($historyTotal > 10)
             <div class="history-view-all-wrap">
                 @if($showAllHistory)
@@ -1385,12 +1424,6 @@
                         <i class="bi bi-chevron-right"></i>
                     </a>
                 @endif
-            </div>
-        @endif
-
-        @if(method_exists($histories, 'links'))
-            <div class="px-3 py-3">
-                {{ $histories->links() }}
             </div>
         @endif
     </div>
@@ -1509,7 +1542,7 @@
             <div class="modal-header">
                 <div class="history-modal-heading">
                     <div class="history-modal-icon"
-                         style="color:#dc2626;background:#fef2f2;">
+                         style="color:#dc2626;background:rgba(220,38,38,.1);">
                         <i class="bi bi-trash3"></i>
                     </div>
                     <div>
@@ -1559,7 +1592,6 @@ document.addEventListener('DOMContentLoaded', function () {
         return;
     }
 
-    // Nilai dari Blade dibaca melalui atribut HTML, bukan @json di JavaScript.
     const baseGateLogsUrl = page.dataset.gateLogsUrl;
     const showAll = page.dataset.showAll === '1';
 

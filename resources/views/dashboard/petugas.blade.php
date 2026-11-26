@@ -18,13 +18,7 @@
         padding: 42px 38px 30px;
         margin-bottom: 26px;
         border-radius: 20px;
-        background:
-            linear-gradient(
-                135deg,
-                #17202b 0%,
-                #1f2937 52%,
-                #27364a 100%
-            );
+        background: linear-gradient(135deg, #17202b 0%, #1f2937 52%, #27364a 100%);
         color: #fff;
         box-shadow: 0 10px 30px rgba(15, 23, 42, .10);
     }
@@ -205,9 +199,8 @@
         color: #22c55e;
     }
 
-
     /* =========================================================
-       STAT CARDS
+       STAT CARDS - DARK THEME
     ========================================================= */
 
     .wg-stats {
@@ -218,12 +211,21 @@
     }
 
     .wg-stat-card {
+        position: relative;
+        overflow: hidden;
         min-height: 170px;
-        padding: 26px 26px 23px;
-        background: #fff;
-        border: 1px solid #e1e7ee;
+        padding: 26px;
+        background: linear-gradient(145deg, #1f2937 0%, #111827 100%);
+        border: 1px solid rgba(255,255,255,.07);
         border-radius: 16px;
-        box-shadow: 0 4px 16px rgba(15,23,42,.035);
+        box-shadow: 0 8px 22px rgba(15,23,42,.12);
+        transition: .25s ease;
+    }
+
+    .wg-stat-card:hover {
+        transform: translateY(-3px);
+        border-color: rgba(249,115,22,.35);
+        box-shadow: 0 12px 28px rgba(15,23,42,.2);
     }
 
     .wg-stat-top {
@@ -234,28 +236,28 @@
     }
 
     .wg-stat-label {
-        color: #64748b;
-        font-size: 12px;
+        color: #cbd5e1;
+        font-size: 11px;
         font-weight: 700;
         letter-spacing: .04em;
     }
 
     .wg-stat-icon {
-        width: 40px;
-        height: 40px;
+        width: 42px;
+        height: 42px;
         display: flex;
         align-items: center;
         justify-content: center;
-        border-radius: 10px;
-        background: #fff7ed;
-        color: #ea580c;
+        border-radius: 11px;
+        background: rgba(234,88,12,.16);
+        color: #fb923c;
         font-size: 18px;
         flex-shrink: 0;
     }
 
     .wg-stat-value {
         margin-top: 21px;
-        color: #111827;
+        color: #fff;
         font-size: 36px;
         line-height: 1;
         font-weight: 800;
@@ -264,21 +266,20 @@
 
     .wg-stat-unit {
         margin-left: 5px;
-        color: #475569;
-        font-size: 13px;
+        color: #9ca3af;
+        font-size: 12px;
         font-weight: 500;
         letter-spacing: 0;
     }
 
     .wg-stat-description {
         margin-top: 13px;
-        color: #94a3b8;
+        color: #9ca3af;
         font-size: 11px;
     }
 
-
     /* =========================================================
-       GENERAL PANELS
+       GENERAL PANELS - DARK THEME
     ========================================================= */
 
     .wg-panel-grid {
@@ -290,10 +291,10 @@
 
     .wg-panel {
         overflow: hidden;
-        background: #fff;
-        border: 1px solid #e1e7ee;
+        background: #1f2937;
+        border: 1px solid rgba(255,255,255,.07);
         border-radius: 16px;
-        box-shadow: 0 4px 16px rgba(15,23,42,.035);
+        box-shadow: 0 8px 22px rgba(15,23,42,.10);
     }
 
     .wg-panel-header {
@@ -302,11 +303,12 @@
         justify-content: space-between;
         gap: 20px;
         padding: 25px 27px 19px;
+        border-bottom: 1px solid rgba(255,255,255,.06);
     }
 
     .wg-panel-title {
         margin: 0;
-        color: #111827;
+        color: #f8fafc;
         font-size: 18px;
         font-weight: 800;
     }
@@ -314,7 +316,7 @@
     .wg-panel-description {
         max-width: 560px;
         margin: 6px 0 0;
-        color: #94a3b8;
+        color: #9ca3af;
         font-size: 12px;
         line-height: 1.5;
     }
@@ -323,7 +325,7 @@
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        color: #ea580c;
+        color: #fb923c;
         text-decoration: none;
         font-size: 11px;
         font-weight: 700;
@@ -331,16 +333,15 @@
     }
 
     .wg-panel-link:hover {
-        color: #c2410c;
+        color: #fdba74;
     }
-
 
     /* =========================================================
        CHART
     ========================================================= */
 
     .wg-chart {
-        padding: 5px 27px 25px;
+        padding: 15px 27px 25px;
     }
 
     .wg-chart-legend {
@@ -355,7 +356,7 @@
         display: flex;
         align-items: center;
         gap: 7px;
-        color: #475569;
+        color: #cbd5e1;
         font-size: 11px;
         font-weight: 600;
     }
@@ -367,11 +368,11 @@
     }
 
     .wg-legend-in {
-        background: #ea580c;
+        background: #f97316;
     }
 
     .wg-legend-out {
-        background: #f59e0b;
+        background: #fbbf24;
     }
 
     .wg-chart-area {
@@ -382,14 +383,14 @@
         justify-content: space-around;
         gap: 18px;
         padding: 0 12px 28px;
-        border-bottom: 1px solid #e5e7eb;
+        border-bottom: 1px solid rgba(255,255,255,.12);
     }
 
     .wg-chart-line {
         position: absolute;
         left: 0;
         right: 0;
-        border-top: 1px solid #eef2f7;
+        border-top: 1px dashed rgba(255,255,255,.09);
     }
 
     .wg-line-1 {
@@ -427,17 +428,17 @@
     }
 
     .wg-bar-in {
-        background: #ea580c;
+        background: linear-gradient(180deg, #fb923c, #ea580c);
     }
 
     .wg-bar-out {
-        background: #f59e0b;
+        background: linear-gradient(180deg, #fcd34d, #d97706);
     }
 
     .wg-chart-label {
         position: absolute;
         bottom: -23px;
-        color: #64748b;
+        color: #9ca3af;
         font-size: 10px;
         white-space: nowrap;
     }
@@ -445,7 +446,7 @@
     .wg-chart-y {
         position: absolute;
         left: -1px;
-        color: #94a3b8;
+        color: #9ca3af;
         font-size: 9px;
     }
 
@@ -461,20 +462,20 @@
         bottom: 28px;
     }
 
-
     /* =========================================================
        KOMPOSISI JENIS KENDARAAN
     ========================================================= */
 
     .wg-composition {
-        padding: 7px 27px 27px;
+        padding: 22px 27px 27px;
     }
 
     .wg-composition-count {
         padding: 6px 10px;
+        border: 1px solid rgba(249,115,22,.2);
         border-radius: 7px;
-        background: #f3f4f6;
-        color: #475569;
+        background: rgba(234,88,12,.12);
+        color: #fdba74;
         font-size: 10px;
         font-weight: 700;
         white-space: nowrap;
@@ -500,55 +501,55 @@
         display: flex;
         align-items: center;
         gap: 9px;
-        color: #334155;
+        color: #e5e7eb;
         font-size: 12px;
         font-weight: 700;
         min-width: 0;
     }
 
     .wg-type-icon {
-        width: 24px;
-        height: 24px;
+        width: 26px;
+        height: 26px;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        border-radius: 6px;
+        border-radius: 7px;
         font-size: 12px;
         flex-shrink: 0;
     }
 
     .wg-type-icon.orange {
-        background: #fff7ed;
-        color: #ea580c;
+        background: rgba(234,88,12,.16);
+        color: #fb923c;
     }
 
     .wg-type-icon.blue {
-        background: #eff6ff;
-        color: #2563eb;
+        background: rgba(37,99,235,.16);
+        color: #60a5fa;
     }
 
     .wg-type-icon.green {
-        background: #ecfdf5;
-        color: #16a34a;
+        background: rgba(22,163,74,.16);
+        color: #4ade80;
     }
 
     .wg-type-icon.purple {
-        background: #f5f3ff;
-        color: #7c3aed;
+        background: rgba(124,58,237,.16);
+        color: #c4b5fd;
     }
 
     .wg-type-icon.red {
-        background: #fef2f2;
-        color: #dc2626;
+        background: rgba(220,38,38,.16);
+        color: #f87171;
     }
 
     .wg-type-icon.cyan {
-        background: #ecfeff;
-        color: #0891b2;
+        background: rgba(8,145,178,.16);
+        color: #67e8f9;
     }
 
     .wg-type-value {
-        color: #334155;
+        color: #e5e7eb;
         font-size: 11px;
         font-weight: 700;
         white-space: nowrap;
@@ -556,7 +557,7 @@
 
     .wg-type-percent {
         margin-left: 7px;
-        color: #94a3b8;
+        color: #9ca3af;
         font-weight: 500;
     }
 
@@ -565,7 +566,7 @@
         height: 9px;
         overflow: hidden;
         border-radius: 20px;
-        background: #eef2f7;
+        background: #374151;
     }
 
     .wg-type-progress {
@@ -574,29 +575,28 @@
     }
 
     .wg-type-progress.orange {
-        background: #ea580c;
+        background: #f97316;
     }
 
     .wg-type-progress.blue {
-        background: #2563eb;
+        background: #3b82f6;
     }
 
     .wg-type-progress.green {
-        background: #16a34a;
+        background: #22c55e;
     }
 
     .wg-type-progress.purple {
-        background: #7c3aed;
+        background: #8b5cf6;
     }
 
     .wg-type-progress.red {
-        background: #dc2626;
+        background: #ef4444;
     }
 
     .wg-type-progress.cyan {
-        background: #0891b2;
+        background: #06b6d4;
     }
-
 
     /* =========================================================
        BOTTOM PANELS
@@ -608,13 +608,12 @@
         gap: 20px;
     }
 
-
     /* =========================================================
        AKTIVITAS TERKINI
     ========================================================= */
 
     .wg-activity-list {
-        padding: 4px 27px 23px;
+        padding: 10px 27px 23px;
     }
 
     .wg-activity-item {
@@ -623,7 +622,7 @@
         align-items: center;
         gap: 14px;
         min-height: 76px;
-        border-bottom: 1px solid #eef2f7;
+        border-bottom: 1px solid rgba(255,255,255,.07);
     }
 
     .wg-activity-item:last-child {
@@ -632,9 +631,10 @@
 
     .wg-activity-time {
         padding: 7px 5px;
+        border: 1px solid rgba(255,255,255,.07);
         border-radius: 6px;
-        background: #f8fafc;
-        color: #334155;
+        background: #111827;
+        color: #e5e7eb;
         text-align: center;
         font-size: 10px;
         font-weight: 800;
@@ -645,7 +645,7 @@
     }
 
     .wg-activity-plate {
-        color: #111827;
+        color: #f8fafc;
         font-size: 12px;
         font-weight: 800;
     }
@@ -653,14 +653,14 @@
     .wg-activity-detail {
         margin-top: 4px;
         overflow: hidden;
-        color: #64748b;
+        color: #9ca3af;
         font-size: 10px;
         text-overflow: ellipsis;
         white-space: nowrap;
     }
 
     .wg-activity-detail span {
-        color: #94a3b8;
+        color: #64748b;
     }
 
     .wg-activity-button {
@@ -670,20 +670,14 @@
         gap: 5px;
         min-width: 78px;
         padding: 7px 9px;
-        border: 1px solid #fed7aa;
+        border: 1px solid rgba(249,115,22,.25);
         border-radius: 7px;
-        background: #fff7ed;
-        color: #ea580c;
+        background: rgba(234,88,12,.12);
+        color: #fdba74;
         text-decoration: none;
         font-size: 9px;
         font-weight: 700;
     }
-
-    .wg-activity-button:hover {
-        background: #ea580c;
-        color: #fff;
-    }
-
 
     /* =========================================================
        AREA TABLE
@@ -694,7 +688,7 @@
         align-items: center;
         justify-content: space-between;
         gap: 12px;
-        padding: 0 27px 18px;
+        padding: 18px 27px;
     }
 
     .wg-search-box {
@@ -704,10 +698,10 @@
         flex: 1;
         min-height: 38px;
         padding: 0 12px;
-        border: 1px solid #e2e8f0;
+        border: 1px solid #374151;
         border-radius: 9px;
-        background: #fff;
-        color: #94a3b8;
+        background: #111827;
+        color: #9ca3af;
         font-size: 10px;
     }
 
@@ -720,16 +714,17 @@
 
     .wg-filter {
         padding: 8px 11px;
-        border: none;
+        border: 1px solid #374151;
         border-radius: 7px;
-        background: #f1f5f9;
-        color: #64748b;
+        background: #111827;
+        color: #9ca3af;
         font-size: 9px;
         font-weight: 700;
     }
 
     .wg-filter.active {
-        background: #1f2937;
+        background: #ea580c;
+        border-color: #ea580c;
         color: #fff;
     }
 
@@ -746,10 +741,10 @@
 
     .wg-table th {
         padding: 14px 12px;
-        background: #fafafa;
-        border-top: 1px solid #eef2f7;
-        border-bottom: 1px solid #eef2f7;
-        color: #64748b;
+        background: #111827;
+        border-top: 1px solid rgba(255,255,255,.06);
+        border-bottom: 1px solid rgba(255,255,255,.08);
+        color: #9ca3af;
         font-size: 10px;
         font-weight: 800;
         text-align: left;
@@ -758,8 +753,8 @@
 
     .wg-table td {
         padding: 16px 12px;
-        border-bottom: 1px solid #eef2f7;
-        color: #475569;
+        border-bottom: 1px solid rgba(255,255,255,.06);
+        color: #cbd5e1;
         font-size: 10px;
         vertical-align: middle;
         white-space: nowrap;
@@ -770,26 +765,27 @@
     }
 
     .wg-table tbody tr:hover {
-        background: #fffaf5;
+        background: rgba(255,255,255,.035);
     }
 
     .wg-plate {
         display: inline-block;
         padding: 5px 7px;
+        border: 1px solid #475569;
         border-radius: 4px;
-        background: #f1f5f9;
-        color: #111827;
+        background: #111827;
+        color: #f8fafc;
         font-size: 10px;
         font-weight: 800;
     }
 
     .wg-driver {
-        color: #111827;
+        color: #f8fafc;
         font-weight: 700;
     }
 
     .wg-purpose {
-        color: #64748b;
+        color: #9ca3af;
     }
 
     .wg-status {
@@ -797,10 +793,10 @@
         align-items: center;
         gap: 6px;
         padding: 6px 10px;
-        border: 1px solid #bbf7d0;
+        border: 1px solid rgba(34,197,94,.25);
         border-radius: 20px;
-        background: #ecfdf5;
-        color: #15803d;
+        background: rgba(22,163,74,.12);
+        color: #4ade80;
         font-size: 9px;
         font-weight: 700;
     }
@@ -818,10 +814,10 @@
         justify-content: center;
         gap: 5px;
         padding: 8px 10px;
-        border: 1px solid #fed7aa;
+        border: 1px solid rgba(249,115,22,.3);
         border-radius: 7px;
-        background: #fffaf5;
-        color: #ea580c;
+        background: rgba(234,88,12,.12);
+        color: #fdba74;
         font-size: 9px;
         font-weight: 700;
         text-decoration: none;
@@ -832,7 +828,6 @@
         color: #fff;
     }
 
-
     /* =========================================================
        EMPTY
     ========================================================= */
@@ -840,24 +835,22 @@
     .wg-empty {
         padding: 50px 20px;
         text-align: center;
-        color: #94a3b8;
+        color: #9ca3af;
         font-size: 11px;
     }
 
     .wg-empty i {
         display: block;
         margin-bottom: 9px;
-        color: #cbd5e1;
+        color: #64748b;
         font-size: 28px;
     }
-
 
     /* =========================================================
        RESPONSIVE
     ========================================================= */
 
     @media (max-width: 1199px) {
-
         .wg-hero-content {
             grid-template-columns: minmax(0, 1fr) 280px;
         }
@@ -876,7 +869,6 @@
     }
 
     @media (max-width: 991px) {
-
         .wg-hero {
             padding: 30px;
         }
@@ -900,7 +892,6 @@
     }
 
     @media (max-width: 768px) {
-
         .wg-hero {
             padding: 25px;
         }
@@ -945,7 +936,6 @@
     }
 
     @media (max-width: 576px) {
-
         .wg-hero {
             padding: 21px;
             border-radius: 14px;
@@ -1010,7 +1000,6 @@
     }
 </style>
 
-
 <div class="petugas-dashboard">
 
     {{-- =====================================================
@@ -1024,19 +1013,14 @@
             <div>
 
                 <div class="wg-hero-label">
-
                     <span class="wg-hero-label-dot"></span>
-
                     KENDARAAN DI AREA
 
-                    <span style="color:#64748b;">
-                        •
-                    </span>
+                    <span style="color:#64748b;">•</span>
 
                     <span style="color:#f8fafc;">
                         Gate Utama Terhubung
                     </span>
-
                 </div>
 
                 <div class="wg-hero-number-row">
@@ -1073,7 +1057,6 @@
 
             </div>
 
-
             <div class="wg-hero-actions">
 
                 <a
@@ -1100,21 +1083,16 @@
 
         </div>
 
-
         <div class="wg-hero-footer">
 
             <div class="wg-gate-status">
-
                 <i class="bi bi-geo-alt-fill"></i>
-
                 Gate Utama
-
                 <span>•</span>
 
                 <span style="color:#4ade80;">
                     Aktif
                 </span>
-
             </div>
 
             <div>
@@ -1125,7 +1103,6 @@
 
     </section>
 
-
     {{-- =====================================================
          STATISTIK
     ====================================================== --}}
@@ -1133,7 +1110,6 @@
     <section class="wg-stats">
 
         {{-- MASUK --}}
-
         <div class="wg-stat-card">
 
             <div class="wg-stat-top">
@@ -1149,14 +1125,11 @@
             </div>
 
             <div class="wg-stat-value">
-
-                {{-- DATA ASLI DARI GATE LOG --}}
                 {{ $totalEntry ?? 0 }}
 
                 <span class="wg-stat-unit">
                     unit kendaraan
                 </span>
-
             </div>
 
             <div class="wg-stat-description">
@@ -1166,9 +1139,7 @@
 
         </div>
 
-
         {{-- KELUAR --}}
-
         <div class="wg-stat-card">
 
             <div class="wg-stat-top">
@@ -1177,44 +1148,28 @@
                     KENDARAAN KELUAR HARI INI
                 </span>
 
-                <div
-                    class="wg-stat-icon"
-                    style="
-                        background:#fffbeb;
-                        color:#f59e0b;
-                    "
-                >
+                <div class="wg-stat-icon" style="background:rgba(245,158,11,.15);color:#fbbf24;">
                     <i class="bi bi-box-arrow-right"></i>
                 </div>
 
             </div>
 
             <div class="wg-stat-value">
-
                 {{ $totalExit ?? 0 }}
 
                 <span class="wg-stat-unit">
                     unit kendaraan
                 </span>
-
             </div>
 
             <div class="wg-stat-description">
-
-                <i
-                    class="bi bi-arrow-down-right me-1"
-                    style="color:#f59e0b;"
-                ></i>
-
+                <i class="bi bi-arrow-down-right me-1" style="color:#fbbf24;"></i>
                 Sudah meninggalkan area
-
             </div>
 
         </div>
 
-
         {{-- TOTAL --}}
-
         <div class="wg-stat-card">
 
             <div class="wg-stat-top">
@@ -1223,27 +1178,18 @@
                     TOTAL KENDARAAN HARI INI
                 </span>
 
-                <div
-                    class="wg-stat-icon"
-                    style="
-                        background:#f5f3ff;
-                        color:#6366f1;
-                    "
-                >
+                <div class="wg-stat-icon" style="background:rgba(139,92,246,.15);color:#a78bfa;">
                     <i class="bi bi-layers"></i>
                 </div>
 
             </div>
 
             <div class="wg-stat-value">
-
-                {{-- DATA ASLI DARI GATE LOG --}}
                 {{ $totalToday ?? 0 }}
 
                 <span class="wg-stat-unit">
                     total kedatangan
                 </span>
-
             </div>
 
             <div class="wg-stat-description">
@@ -1254,24 +1200,18 @@
 
     </section>
 
-
     {{-- =====================================================
          GRAFIK + KOMPOSISI
     ====================================================== --}}
 
     <section class="wg-panel-grid">
 
-
-        {{-- =================================================
-             GRAFIK AKTIVITAS
-        ================================================== --}}
-
+        {{-- GRAFIK AKTIVITAS --}}
         <div class="wg-panel">
 
             <div class="wg-panel-header">
 
                 <div>
-
                     <h3 class="wg-panel-title">
                         Aktivitas Kendaraan Hari Ini
                     </h3>
@@ -1280,7 +1220,6 @@
                         Perbandingan volume kendaraan masuk dan keluar
                         melalui Gate Utama per interval waktu.
                     </p>
-
                 </div>
 
                 <div class="wg-chart-legend">
@@ -1299,26 +1238,17 @@
 
             </div>
 
-
             @php
-
-                /*
-                |--------------------------------------------------------------------------
-                | GRAFIK DARI DATA GATE LOG
-                |--------------------------------------------------------------------------
-                */
-
                 $chartEntryValues = $chartEntries ?? [];
                 $chartExitValues = $chartExits ?? [];
 
-                // Ubah Collection menjadi array agar fungsi array_* dapat digunakan.
-                if ($chartEntryValues instanceof \\Illuminate\\Support\\Collection) {
+                if ($chartEntryValues instanceof \Illuminate\Support\Collection) {
                     $chartEntryValues = $chartEntryValues->values()->all();
                 } else {
                     $chartEntryValues = (array) $chartEntryValues;
                 }
 
-                if ($chartExitValues instanceof \\Illuminate\\Support\\Collection) {
+                if ($chartExitValues instanceof \Illuminate\Support\Collection) {
                     $chartExitValues = $chartExitValues->values()->all();
                 } else {
                     $chartExitValues = (array) $chartExitValues;
@@ -1368,9 +1298,7 @@
 
                     1
                 );
-
             @endphp
-
 
             <div class="wg-chart">
 
@@ -1392,41 +1320,20 @@
                     <div class="wg-chart-line wg-line-2"></div>
                     <div class="wg-chart-line wg-line-3"></div>
 
-
                     @foreach ($hours as $index => $hour)
 
                         @php
+                            $entry = (int) ($chartEntryValues[$index] ?? 0);
+                            $exit = (int) ($chartExitValues[$index] ?? 0);
 
-                            $entry =
-                                (int) (
-                                    $chartEntryValues[$index]
-                                    ?? 0
-                                );
+                            $entryHeight = $entry > 0
+                                ? max(5, ($entry / $chartMax) * 100)
+                                : 4;
 
-                            $exit =
-                                (int) (
-                                    $chartExitValues[$index]
-                                    ?? 0
-                                );
-
-                            $entryHeight =
-                                $entry > 0
-                                    ? max(
-                                        5,
-                                        ($entry / $chartMax) * 100
-                                    )
-                                    : 4;
-
-                            $exitHeight =
-                                $exit > 0
-                                    ? max(
-                                        4,
-                                        ($exit / $chartMax) * 100
-                                    )
-                                    : 4;
-
+                            $exitHeight = $exit > 0
+                                ? max(4, ($exit / $chartMax) * 100)
+                                : 4;
                         @endphp
-
 
                         <div class="wg-chart-group">
 
@@ -1456,17 +1363,12 @@
 
         </div>
 
-
-        {{-- =================================================
-             KOMPOSISI JENIS KENDARAAN
-        ================================================== --}}
-
+        {{-- KOMPOSISI JENIS KENDARAAN --}}
         <div class="wg-panel">
 
             <div class="wg-panel-header">
 
                 <div>
-
                     <h3 class="wg-panel-title">
                         Komposisi Jenis Kendaraan
                     </h3>
@@ -1475,7 +1377,6 @@
                         Distribusi kendaraan yang saat ini aktif
                         berada di dalam Area Wisata.
                     </p>
-
                 </div>
 
                 <span class="wg-composition-count">
@@ -1484,23 +1385,10 @@
 
             </div>
 
-
             @php
-
-                /*
-                |--------------------------------------------------------------------------
-                | PENTING:
-                | Komposisi sekarang memakai $vehicleTypeCounts
-                | dari GateLog kendaraan yang masih berada di area.
-                |
-                | TIDAK memakai tabel master $vehicles.
-                |--------------------------------------------------------------------------
-                */
-
                 $vehicleTypes = $vehicleTypeCounts ?? [];
 
-                // Data komposisi dapat berupa Collection atau array.
-                if ($vehicleTypes instanceof \\Illuminate\\Support\\Collection) {
+                if ($vehicleTypes instanceof \Illuminate\Support\Collection) {
                     $vehicleTypes = $vehicleTypes->all();
                 } else {
                     $vehicleTypes = (array) $vehicleTypes;
@@ -1521,7 +1409,6 @@
                     ? max($vehicleTypes)
                     : 1;
 
-
                 $compositionColors = [
                     'orange',
                     'blue',
@@ -1530,7 +1417,6 @@
                     'red',
                     'cyan',
                 ];
-
 
                 $compositionIcons = [
                     'bi-car-front-fill',
@@ -1541,61 +1427,34 @@
                     'bi-truck',
                 ];
 
-
                 $compositionIndex = 0;
-
             @endphp
-
 
             <div class="wg-composition">
 
                 @forelse ($vehicleTypes as $type => $typeTotal)
 
                     @php
-
-                        $colorIndex =
-                            $compositionIndex
+                        $colorIndex = $compositionIndex
                             % count($compositionColors);
 
-                        $iconIndex =
-                            $compositionIndex
+                        $iconIndex = $compositionIndex
                             % count($compositionIcons);
 
-                        $colorClass =
-                            $compositionColors[$colorIndex];
-
-                        $iconClass =
-                            $compositionIcons[$iconIndex];
-
-
-                        /*
-                        | Persentase berdasarkan seluruh kendaraan
-                        | yang sedang berada di area.
-                        */
+                        $colorClass = $compositionColors[$colorIndex];
+                        $iconClass = $compositionIcons[$iconIndex];
 
                         $percent = $totalTypeVehicles > 0
-                            ? round(
-                                (
-                                    $typeTotal
-                                    / $totalTypeVehicles
-                                ) * 100
-                            )
+                            ? round(($typeTotal / $totalTypeVehicles) * 100)
                             : 0;
-
 
                         $width = max(
                             8,
-                            (
-                                $typeTotal
-                                / max($maxType, 1)
-                            ) * 100
+                            ($typeTotal / max($maxType, 1)) * 100
                         );
 
-
                         $compositionIndex++;
-
                     @endphp
-
 
                     <div class="wg-type">
 
@@ -1603,33 +1462,23 @@
 
                             <div class="wg-type-name">
 
-                                <span
-                                    class="wg-type-icon {{ $colorClass }}"
-                                >
-
-                                    <i
-                                        class="bi {{ $iconClass }}"
-                                    ></i>
-
+                                <span class="wg-type-icon {{ $colorClass }}">
+                                    <i class="bi {{ $iconClass }}"></i>
                                 </span>
 
                                 {{ $type }}
 
                             </div>
 
-
                             <div class="wg-type-value">
-
                                 {{ $typeTotal }} unit
 
                                 <span class="wg-type-percent">
                                     ({{ $percent }}%)
                                 </span>
-
                             </div>
 
                         </div>
-
 
                         <div class="wg-type-track">
 
@@ -1642,16 +1491,12 @@
 
                     </div>
 
-
                 @empty
 
                     <div class="wg-empty">
-
                         <i class="bi bi-car-front"></i>
-
                         Belum ada kendaraan yang sedang berada
                         di dalam area.
-
                     </div>
 
                 @endforelse
@@ -1662,24 +1507,18 @@
 
     </section>
 
-
     {{-- =====================================================
          AKTIVITAS TERKINI + KENDARAAN DI AREA
     ====================================================== --}}
 
     <section class="wg-bottom-grid">
 
-
-        {{-- =================================================
-             AKTIVITAS TERKINI
-        ================================================== --}}
-
+        {{-- AKTIVITAS TERKINI --}}
         <div class="wg-panel">
 
             <div class="wg-panel-header">
 
                 <div>
-
                     <h3 class="wg-panel-title">
                         Aktivitas Terkini Gate Utama
                     </h3>
@@ -1688,7 +1527,6 @@
                         Kronologi riil kendaraan melintasi
                         Gate Utama Area Wisata.
                     </p>
-
                 </div>
 
                 <a
@@ -1698,113 +1536,67 @@
                     Lihat Riwayat Lengkap
                     <i class="bi bi-arrow-right"></i>
                 </a>
-                
-            </div>
 
+            </div>
 
             <div class="wg-activity-list">
 
-                @if (
-                    isset($recentGateLogs)
-                    && $recentGateLogs->count()
-                )
+                @if (isset($recentGateLogs) && $recentGateLogs->count())
 
                     @foreach ($recentGateLogs as $gateLog)
 
                         @php
-
-                            // Data kendaraan tersimpan langsung pada tabel gate_logs.
                             $plate = $gateLog->plate_number ?: '-';
                             $driver = $gateLog->driver_name ?: '-';
                             $type = $gateLog->vehicle_type ?: 'Lainnya';
 
+                            $isExit = $gateLog->status === 'Sudah Keluar';
 
-                            $isExit =
-                                $gateLog->status
-                                === 'Sudah Keluar';
-
-                            $activityTime =
-                                $isExit
-                                    ? $gateLog->gate_out
-                                    : $gateLog->gate_in;
-
+                            $activityTime = $isExit
+                                ? $gateLog->gate_out
+                                : $gateLog->gate_in;
                         @endphp
-
 
                         <div class="wg-activity-item">
 
                             <div class="wg-activity-time">
-
-                                {{
-                                    $activityTime
-                                        ? $activityTime->format('H:i')
-                                        : '--:--'
-                                }}
-
+                                {{ $activityTime ? $activityTime->format('H:i') : '--:--' }}
                             </div>
-
 
                             <div class="wg-activity-main">
 
                                 <div class="wg-activity-plate">
-
                                     {{ $plate }}
-
                                 </div>
 
-
                                 <div class="wg-activity-detail">
-
                                     {{ $type }}
-
                                     <span>•</span>
-
                                     {{ $driver }}
-
                                     <span>•</span>
-
                                     {{ $isExit ? 'Keluar' : 'Masuk' }}
-
                                     <span>•</span>
-
                                     Petugas:
-                                    {{
-                                        $gateLog->officer?->name
-                                        ?? '-'
-                                    }}
-
+                                    {{ $gateLog->officer?->name ?? '-' }}
                                 </div>
 
                             </div>
-
 
                             @if ($isExit)
 
                                 <span
                                     class="wg-activity-button"
-                                    style="
-                                        background:#fffbeb;
-                                        border-color:#fde68a;
-                                        color:#d97706;
-                                    "
+                                    style="background:rgba(245,158,11,.12);border-color:rgba(245,158,11,.25);color:#fbbf24;"
                                 >
-
                                     <i class="bi bi-box-arrow-right"></i>
-
                                     Keluar
-
                                 </span>
 
                             @else
 
-                                <span
-                                    class="wg-activity-button"
-                                >
-
+                                <span class="wg-activity-button">
                                     <i class="bi bi-box-arrow-in-right"></i>
-
                                     Masuk
-
                                 </span>
 
                             @endif
@@ -1816,11 +1608,8 @@
                 @else
 
                     <div class="wg-empty">
-
                         <i class="bi bi-clock-history"></i>
-
                         Belum ada aktivitas kendaraan.
-
                     </div>
 
                 @endif
@@ -1829,30 +1618,18 @@
 
         </div>
 
-
-        {{-- =================================================
-             KENDARAAN DI AREA
-        ================================================== --}}
-
+        {{-- KENDARAAN DI AREA --}}
         <div class="wg-panel">
 
             <div class="wg-panel-header">
 
                 <div>
 
-                    <div
-                        style="
-                            display:flex;
-                            align-items:center;
-                            gap:10px;
-                            flex-wrap:wrap;
-                        "
-                    >
+                    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
 
                         <h3 class="wg-panel-title">
                             Kendaraan Sedang Berada di Area
                         </h3>
-
 
                         <span
                             style="
@@ -1861,9 +1638,9 @@
                                 gap:6px;
                                 padding:6px 10px;
                                 border-radius:20px;
-                                background:#ecfdf5;
-                                border:1px solid #a7f3d0;
-                                color:#15803d;
+                                background:rgba(22,163,74,.12);
+                                border:1px solid rgba(34,197,94,.25);
+                                color:#4ade80;
                                 font-size:10px;
                                 font-weight:700;
                             "
@@ -1884,83 +1661,53 @@
 
                     </div>
 
-
                     <p class="wg-panel-description">
-
                         Daftar kendaraan pengunjung dan operasional
                         yang belum dicatat keluar melalui Gate Utama.
-
                     </p>
 
                 </div>
-
 
                 <a
                     href="{{ route('monitoring.index') }}"
                     class="wg-panel-link"
                 >
-
                     Semua Kendaraan di Area
-
                     <i class="bi bi-arrow-right"></i>
-
                 </a>
 
             </div>
 
-
             <div class="wg-area-toolbar">
 
                 <div class="wg-search-box">
-
                     <i class="bi bi-search"></i>
-
                     Cari plat nomor, nama pengemudi, atau jenis...
-
                 </div>
-
 
                 <div class="wg-filter-list">
 
-                    <button
-                        type="button"
-                        class="wg-filter active"
-                    >
+                    <button type="button" class="wg-filter active">
                         Semua
                     </button>
 
-                    <button
-                        type="button"
-                        class="wg-filter"
-                    >
+                    <button type="button" class="wg-filter">
                         Mobil
                     </button>
 
-                    <button
-                        type="button"
-                        class="wg-filter"
-                    >
+                    <button type="button" class="wg-filter">
                         Motor
                     </button>
 
-                    <button
-                        type="button"
-                        class="wg-filter"
-                    >
+                    <button type="button" class="wg-filter">
                         Bus
                     </button>
 
-                    <button
-                        type="button"
-                        class="wg-filter"
-                    >
+                    <button type="button" class="wg-filter">
                         Minibus
                     </button>
 
-                    <button
-                        type="button"
-                        class="wg-filter"
-                    >
+                    <button type="button" class="wg-filter">
                         Truk
                     </button>
 
@@ -1968,20 +1715,14 @@
 
             </div>
 
-
             <div class="wg-table-wrapper">
 
-                @if (
-                    isset($insideVehicles)
-                    && $insideVehicles->count()
-                )
+                @if (isset($insideVehicles) && $insideVehicles->count())
 
                     <table class="wg-table">
 
                         <thead>
-
                             <tr>
-
                                 <th>Plat</th>
                                 <th>Jenis</th>
                                 <th>Pengemudi</th>
@@ -1989,113 +1730,66 @@
                                 <th>Masuk</th>
                                 <th>Status</th>
                                 <th>Aksi</th>
-
                             </tr>
-
                         </thead>
-
 
                         <tbody>
 
-                            @foreach (
-                                $insideVehicles->take(7)
-                                as $gateLog
-                            )
+                            @foreach ($insideVehicles->take(7) as $gateLog)
 
                                 @php
-
-                                    // Data kendaraan tersimpan langsung pada tabel gate_logs.
                                     $plate = $gateLog->plate_number ?: '-';
                                     $driver = $gateLog->driver_name ?: '-';
                                     $type = $gateLog->vehicle_type ?: 'Lainnya';
-
                                 @endphp
-
 
                                 <tr>
 
                                     <td>
-
                                         <span class="wg-plate">
-
                                             {{ $plate }}
-
                                         </span>
-
                                     </td>
 
-
                                     <td>
-
                                         {{ $type }}
-
                                     </td>
 
-
                                     <td>
-
                                         <span class="wg-driver">
-
                                             {{ $driver }}
-
                                         </span>
-
                                     </td>
 
-
                                     <td>
-
                                         <span class="wg-purpose">
-
-                                            {{
-                                                $gateLog->purpose
-                                                ?? 'Area Wisata'
-                                            }}
-
+                                            {{ $gateLog->purpose ?? 'Area Wisata' }}
                                         </span>
-
                                     </td>
 
-
                                     <td>
-
                                         {{
                                             $gateLog->gate_in
                                                 ? $gateLog->gate_in->format('H:i')
                                                 : '--:--'
                                         }}
-
                                     </td>
 
-
                                     <td>
-
                                         <span class="wg-status">
-
-                                            <span
-                                                class="wg-status-dot"
-                                            ></span>
-
+                                            <span class="wg-status-dot"></span>
                                             {{ $gateLog->status }}
-
                                         </span>
-
                                     </td>
 
-
                                     <td>
-
                                         <a
                                             href="{{ route('monitoring.index') }}"
                                             class="wg-exit-button"
                                         >
-
                                             <i class="bi bi-box-arrow-right"></i>
-
                                             Catat Keluar
-
                                         </a>
-
                                     </td>
 
                                 </tr>
@@ -2109,11 +1803,8 @@
                 @else
 
                     <div class="wg-empty">
-
                         <i class="bi bi-car-front"></i>
-
                         Belum ada kendaraan yang berada di area.
-
                     </div>
 
                 @endif
